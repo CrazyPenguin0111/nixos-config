@@ -73,9 +73,9 @@ Commit `flake.lock` after testing. For a temporary switch, use `whiteout-rebuild
 
 ### Restoring this workstation
 
-Back up `~/.config/whiteout/host/` separately. This local directory contains the Whiteout disk layout and printer identifiers. These are ordinary Nix inputs that enter the local store. Keep passwords and keys in their own credential stores. The old migration installer, real disk identifiers, private plugin data, licensed software and personal accounts are excluded from this repository.
+Back up `~/.config/whiteout/host/` separately. This local directory contains the Whiteout disk layout, printer identifiers and optional HomePod Wi-Fi addresses. These are ordinary Nix inputs that enter the local store. Keep passwords and keys in their own credential stores. The old migration installer, real disk identifiers, private plugin data, licensed software and personal accounts are excluded from this repository.
 
-On the original host, restore the two files `layout.json` and `printer.json` under that directory and clone this repository to `~/nixos-config`. Run `./rebuild build` followed by `./rebuild`. Use the helper for local rebuilds, including after updating the lock file. The plain public flake only exports the workstation configuration when the local machine input is supplied. The portable module is available on every clone.
+On the original host, restore `layout.json`, `printer.json` and, for the stereo bridge, [`homepods.json`](hosts/whiteout/example/README.md) under that directory. Clone this repository to `~/nixos-config`. Run `./rebuild build` followed by `./rebuild`. Use the helper for local rebuilds, including after updating the lock file. The plain public flake only exports the workstation configuration when the local machine input is supplied. The portable module is available on every clone.
 
 ## Where settings live
 
