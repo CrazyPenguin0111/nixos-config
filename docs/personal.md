@@ -26,7 +26,9 @@ Application state, chat data, login sessions, keys, editor history and project d
 
 ## Fresh accounts
 
-The [settings templates](../dotfiles/personal/config) cover Kitty, Neovim with the LazyVim plugin lock file, Fastfetch, btop, Cava, Yazi, parts of the JetBrains preferences, ONLYOFFICE, Vesktop, Teams and YouTube Music Desktop. Neovim downloads missing plugins when first opened. Third-party IDE themes need the corresponding plugin. The Spicetify palette and CSS preferences are included, but external theme JavaScript and modifications to the read-only Spotify package are left out.
+The [settings templates](../dotfiles/personal/config) cover Kitty, Neovim with the LazyVim plugin lock file, Fastfetch, btop, Cava, Yazi, parts of the JetBrains preferences, ONLYOFFICE, Vesktop, Teams and YouTube Music Desktop. Neovim downloads missing plugins when first opened. Third-party IDE themes need the corresponding plugin.
+
+The [Spotify launcher](../packages/spotify.nix) applies Spicetify on first launch and after package changes. It keeps the executable and writable UI in `$XDG_DATA_HOME/whiteout/spotify` (normally `~/.local/share/whiteout/spotify`). Noctalia can reapply the palette there. A new account starts with the Comfy palette and CSS. An existing account keeps its selected theme, including any local theme script. If setup fails, the launcher falls back to stock Spotify. Run `spotify` in a terminal to see the error.
 
 ## Flathub applications
 

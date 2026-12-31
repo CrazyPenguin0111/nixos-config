@@ -167,7 +167,7 @@ in
     pymol
     rockbox-utility
     spicetify-cli
-    spotify
+    (pkgs.callPackage ../packages/spotify.nix { })
     vlc
     (pkgs.callPackage ../packages/ytmdesktop.nix { })
     gst_all_1.gstreamer
