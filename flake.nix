@@ -89,6 +89,10 @@
       };
       packages.${system} = {
         gaussian = pkgs.callPackage ./packages/gaussian.nix { };
+        zen = import ./packages/zen.nix {
+          inherit pkgs;
+          inherit (inputs) zen-browser;
+        };
       } // nixpkgs.lib.optionalAttrs hasMachine {
         system = workstation.config.system.build.toplevel;
       };

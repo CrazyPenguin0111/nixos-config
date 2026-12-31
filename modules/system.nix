@@ -6,7 +6,7 @@
   ...
 }:
 let
-  zen = inputs.zen-browser.packages.x86_64-linux.beta;
+  zen = inputs.self.packages.x86_64-linux.zen;
 in
 {
   system.stateVersion = "26.11";

@@ -3,7 +3,10 @@
 { config, lib, pkgs, ... }:
 let
   username = config.whiteout.user;
-  zen = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta;
+  zen = import ../packages/zen.nix {
+    inherit pkgs;
+    inherit (inputs) zen-browser;
+  };
 in
 {
   imports = [

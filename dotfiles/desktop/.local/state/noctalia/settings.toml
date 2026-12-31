@@ -193,6 +193,7 @@ refresh_minutes = 1
 
 [plugin_settings."raycursive/discord-voice"]
 discord_binary = "@home@/.local/bin/vesktop"
+use_flatpak = false
 
 [plugin_settings."yugaaank/better-clock"]
 time_format = "{:%I:%M}"

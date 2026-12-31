@@ -45,6 +45,12 @@ Select **Umbriel** at login. The first activation seeds writable configuration f
 | Super + Shift + / | Show shortcuts |
 | Super + Alt + R | Restart Noctalia |
 
+### Live Zen colors
+
+Enable **Zen Browser** in Noctalia's community templates and keep Zen's appearance on **Auto**. After the template first adds its CSS imports, fully quit and reopen Zen once. Open windows and internal pages then pick up palette changes within about a second.
+
+The [Zen package](packages/zen.nix) gives a [read-only AutoConfig script](packages/zen-noctalia.js) access to Gecko's stylesheet service. It checks only the Noctalia files imported by the current profile and applies validated dark and light colors to Zen's interface and internal pages. It skips troubleshooting mode and profiles without the imports.
+
 ## Working on Whiteout
 
 `~/nixos-config` is the working copy. The [rebuild script](rebuild) builds the Git checkout as the logged-in user and requests sudo for activation. Git includes edits to tracked files. Stage new files before building. The previously installed copy under `/etc/nixos` is retained for recovery.
