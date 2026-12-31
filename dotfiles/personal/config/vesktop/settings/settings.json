@@ -1,0 +1,301 @@
+{
+  "autoUpdate": true,
+  "autoUpdateNotification": true,
+  "useQuickCss": true,
+  "frameless": false,
+  "transparent": true,
+  "disableMinSize": false,
+  "notifications": {
+    "timeout": 5000,
+    "position": "bottom-right",
+    "useNative": "not-focused",
+    "logLimit": 50
+  },
+  "nativeTitleBar": false,
+  "disableBackgroundOptimization": true,
+  "enabledThemes": [
+    "noctalia-material.theme.css"
+  ],
+  "plugins": {
+    "ChatInputButtonAPI": {
+      "enabled": true
+    },
+    "CommandsAPI": {
+      "enabled": true
+    },
+    "MessageAccessoriesAPI": {
+      "enabled": true
+    },
+    "MessageEventsAPI": {
+      "enabled": true
+    },
+    "MessagePopoverAPI": {
+      "enabled": true
+    },
+    "MessageUpdaterAPI": {
+      "enabled": true
+    },
+    "UserSettingsAPI": {
+      "enabled": true
+    },
+    "AccountPanelServerProfile": {
+      "enabled": true,
+      "prioritizeServerProfile": false
+    },
+    "AlwaysExpandRoles": {
+      "enabled": true
+    },
+    "BetterFolders": {
+      "enabled": true,
+      "sidebar": true,
+      "showFolderIcon": 1,
+      "keepIcons": false,
+      "closeAllHomeButton": false,
+      "closeAllFolders": false,
+      "forceOpen": false,
+      "sidebarAnim": true,
+      "closeOthers": false
+    },
+    "BetterNotesBox": {
+      "enabled": true,
+      "hide": false,
+      "noSpellCheck": false
+    },
+    "BetterRoleContext": {
+      "enabled": true
+    },
+    "BetterRoleDot": {
+      "enabled": true,
+      "bothStyles": false,
+      "copyRoleColorInProfilePopout": false
+    },
+    "BetterSettings": {
+      "enabled": true,
+      "disableFade": true,
+      "eagerLoad": true,
+      "organizeMenu": true
+    },
+    "BetterUploadButton": {
+      "enabled": true
+    },
+    "BiggerStreamPreview": {
+      "enabled": true
+    },
+    "BlurNSFW": {
+      "enabled": true,
+      "blurAmount": 10
+    },
+    "CallTimer": {
+      "enabled": true,
+      "format": "stopwatch"
+    },
+    "ClearURLs": {
+      "enabled": true
+    },
+    "ConsoleShortcuts": {
+      "enabled": true
+    },
+    "CopyFileContents": {
+      "enabled": true
+    },
+    "CopyUserURLs": {
+      "enabled": true
+    },
+    "CrashHandler": {
+      "enabled": true
+    },
+    "CustomRPC": {
+      "enabled": true
+    },
+    "Dearrow": {
+      "enabled": true,
+      "hideButton": false,
+      "replaceElements": 0,
+      "dearrowByDefault": true
+    },
+    "Decor": {
+      "enabled": true
+    },
+    "DisableCallIdle": {
+      "enabled": true
+    },
+    "Experiments": {
+      "enabled": true
+    },
+    "F8Break": {
+      "enabled": true
+    },
+    "FakeNitro": {
+      "enabled": true
+    },
+    "FavoriteGifSearch": {
+      "enabled": true
+    },
+    "FixCodeblockGap": {
+      "enabled": true
+    },
+    "FixSpotifyEmbeds": {
+      "enabled": true
+    },
+    "FixYoutubeEmbeds": {
+      "enabled": true
+    },
+    "ForceOwnerCrown": {
+      "enabled": true
+    },
+    "FriendInvites": {
+      "enabled": true
+    },
+    "FriendsSince": {
+      "enabled": true
+    },
+    "FullSearchContext": {
+      "enabled": true
+    },
+    "GameActivityToggle": {
+      "enabled": true,
+      "oldIcon": false,
+      "location": "PANEL"
+    },
+    "GifPaste": {
+      "enabled": true
+    },
+    "GreetStickerPicker": {
+      "enabled": true
+    },
+    "ImageLink": {
+      "enabled": true
+    },
+    "ImageZoom": {
+      "enabled": true,
+      "size": 100,
+      "zoom": 1,
+      "saveZoomValues": true,
+      "nearestNeighbour": false,
+      "square": false,
+      "zoomSpeed": 0.5,
+      "invertScroll": true
+    },
+    "KeepCurrentChannel": {
+      "enabled": true
+    },
+    "LoadingQuotes": {
+      "enabled": true,
+      "replaceEvents": true,
+      "enableDiscordPresetQuotes": false,
+      "enablePluginPresetQuotes": true
+    },
+    "MemberCount": {
+      "enabled": true,
+      "memberList": true,
+      "toolTip": true,
+      "voiceActivity": true
+    },
+    "MentionAvatars": {
+      "enabled": true,
+      "showAtSymbol": true
+    },
+    "MessageLatency": {
+      "enabled": true,
+      "latency": 2,
+      "detectDiscordKotlin": true,
+      "showMillis": false,
+      "ignoreSelf": false
+    },
+    "MessageLinkEmbeds": {
+      "enabled": true,
+      "automodEmbeds": "never"
+    },
+    "MoreCommands": {
+      "enabled": true
+    },
+    "MoreUserTags": {
+      "enabled": true
+    },
+    "NewGuildSettings": {
+      "enabled": true
+    },
+    "NoDevtoolsWarning": {
+      "enabled": true
+    },
+    "NoMaskedUrlPaste": {
+      "enabled": true
+    },
+    "NormalizeMessageLinks": {
+      "enabled": true
+    },
+    "SendTimestamps": {
+      "enabled": true,
+      "replaceMessageContents": true
+    },
+    "ServerInfo": {
+      "enabled": true
+    },
+    "ShikiCodeblocks": {
+      "enabled": true,
+      "useDevIcon": "GREYSCALE"
+    },
+    "SilentTyping": {
+      "enabled": true,
+      "isEnabled": true,
+      "showIcon": false,
+      "contextMenu": true
+    },
+    "SortFriendRequests": {
+      "enabled": true,
+      "showDates": false
+    },
+    "SpotifyControls": {
+      "enabled": true,
+      "hoverControls": false
+    },
+    "SpotifyCrack": {
+      "enabled": true
+    },
+    "TypingIndicator": {
+      "enabled": true,
+      "includeMutedChannels": false,
+      "includeCurrentChannel": true,
+      "indicatorMode": 3
+    },
+    "Unindent": {
+      "enabled": true
+    },
+    "WebKeybinds": {
+      "enabled": true
+    },
+    "WebScreenShareFixes": {
+      "enabled": true
+    },
+    "NoTrack": {
+      "enabled": true,
+      "disableAnalytics": true
+    },
+    "WebContextMenus": {
+      "enabled": true,
+      "addBack": true
+    },
+    "Settings": {
+      "enabled": true,
+      "settingsLocation": "aboveNitro"
+    },
+    "SupportHelper": {
+      "enabled": true
+    },
+    "DynamicImageModalAPI": {
+      "enabled": true
+    },
+    "BadgeAPI": {
+      "enabled": true
+    },
+    "DisableDeepLinks": {
+      "enabled": true
+    },
+    "ExpressionManager": {
+      "enabled": true
+    },
+    "BetterYouTubeEmbeds": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+style=fastfetch
+label_color=cyan
+separator=~
+box=0
+
+# OS (red)
+os
+kernel
+packages
+shell
+---
+
+# Desktop (green)
+wm
+theme
+icons
+cursor
+terminal
+---
+
+# Hardware (yellow)
+host
+cpu
+gpu
+memory
+swap
+disk
+display
+---
+
+# Uptime, date and installation age (blue)
+uptime
+datetime
+installage
+---
+
+# Keep the original animation and automatic sizing.
+shading_mode=ascii
+spin=xy
+speed=1.0
+size=1.0

@@ -1,0 +1,19 @@
+# Emulate a focus ring instead of drawing borders around every window.
+[[window_rule]]
+match.is_focused = false
+border_width = 0
+
+[[window_rule]]
+match.app_id = "overlayed"
+default_floating = true
+default_focused = false
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^vesktop$"
+allow_shortcuts_inhibit = false

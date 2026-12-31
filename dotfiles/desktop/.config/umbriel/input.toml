@@ -1,0 +1,21 @@
+[input.keyboard]
+repeat_delay = 200
+repeat_rate = 35
+numlock_toggle = true
+# Leave XKB settings unset to use the system keyboard layout, like Niri.
+
+[input.touchpad]
+tap = true
+natural_scroll = false
+
+[input.mouse]
+natural_scroll = false
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+[input.cursor]
+# Keep the pointer on the selected window so small mouse motions during
+# Super+wheel navigation do not pull hover focus back to the previous window.
+follows_focus = true

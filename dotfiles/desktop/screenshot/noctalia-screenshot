@@ -1,0 +1,112 @@
+#!@python@
+"""Capture with Noctalia while a transparent Wayland layer owns a blank cursor."""
+import argparse
+import ctypes
+import datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import select
+import signal
+import struct
+import subprocess
+import sys
+import time
+
+NOCTALIA = '@noctalia@'
+UMBRIEL = '@umbriel@'
+GUARD = Path(__file__).resolve().parent.parent / 'libexec/noctalia-pointer-guard'
+
+
+def layers():
+    return json.loads(subprocess.check_output([UMBRIEL, 'layers', '--json'], text=True, timeout=2))
+
+
+def stop_on_signal(signum, frame):
+    raise SystemExit(128 + signum)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['region', 'fullscreen', 'window'], nargs='?', default='region')
+    parser.add_argument('--show-cursor', action='store_true', help='include the pointer instead')
+    parser.add_argument('--directory', type=Path, default=Path.home() / 'Pictures/Screenshots')
+    parser.add_argument('--filename-pattern', default='Screenshot from %Y-%m-%d %H-%M-%S')
+    parser.add_argument('--no-copy-to-clipboard', action='store_true')
+    args = parser.parse_args()
+    directory = args.directory.expanduser().resolve()
+    directory.mkdir(parents=True, exist_ok=True)
+    runtime = Path(os.environ.get('XDG_RUNTIME_DIR', f'/run/user/{os.getuid()}'))
+    with (runtime / 'noctalia-pointer-free.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        if any(x['namespace'] in ('noctalia-screenshot-region', 'noctalia-annotation')
+               and x['mapped'] for x in layers()):
+            raise RuntimeError('A screenshot selection is already open.')
+        guard = None
+        watch_fd = -1
+        try:
+            if not args.show_cursor:
+                guard = subprocess.Popen([str(GUARD)], stdin=subprocess.PIPE,
+                                         stdout=subprocess.PIPE, text=True)
+                if not select.select([guard.stdout], [], [], 3)[0] or guard.stdout.readline().strip() != 'ready':
+                    raise RuntimeError('Could not hide the pointer. Release mouse buttons and try again.')
+
+            # Watch completed image writes before requesting an asynchronous capture.
+            # The guard can leave as soon as the image has been captured or frozen.
+            libc = ctypes.CDLL(None, use_errno=True)
+            watch_fd = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+            if watch_fd < 0 or libc.inotify_add_watch(watch_fd, os.fsencode(directory), 0x8 | 0x80) < 0:
+                raise OSError(ctypes.get_errno(), 'Cannot watch screenshot output')
+            stem = datetime.datetime.now().strftime(args.filename_pattern)
+            command = [NOCTALIA, 'msg', 'screenshot-' + args.mode,
+                       '--directory', str(directory), '--filename-pattern', stem.replace('%', '%%'),
+                       '--format', 'png', '--save-to-file', '--no-pipe-to-command', '--no-annotate',
+                       '--show-cursor' if args.show_cursor else '--no-show-cursor',
+                       '--no-copy-to-clipboard' if args.no_copy_to_clipboard else '--copy-to-clipboard']
+            if args.mode == 'region':
+                command.extend(['--freeze-screen', '--confirm-region'])
+            subprocess.run(command, check=True, timeout=3, stdout=subprocess.DEVNULL)
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if guard and guard.poll() is not None:
+                    raise RuntimeError('Pointer guard closed before capture completed.')
+                if args.mode == 'region':
+                    if any(x['namespace'] == 'noctalia-screenshot-region' and x['mapped'] for x in layers()):
+                        return  # Its frozen background is now safe; allow normal selection.
+                if select.select([watch_fd], [], [], .01)[0]:
+                    events = os.read(watch_fd, 65536)
+                    offset = 0
+                    while offset + 16 <= len(events):
+                        _, mask, _, size = struct.unpack_from('iIII', events, offset)
+                        name = os.fsdecode(events[offset + 16:offset + 16 + size].split(b'\0')[0])
+                        offset += 16 + size
+                        if mask & (0x8 | 0x80) and name.startswith(stem) and name.endswith('.png'):
+                            return
+            raise RuntimeError('Timed out waiting for screenshot capture.')
+        finally:
+            if watch_fd >= 0:
+                os.close(watch_fd)
+            if guard:
+                guard.stdin.close()
+                try:
+                    guard.wait(timeout=1)
+                except subprocess.TimeoutExpired:
+                    guard.terminate()
+                    guard.wait(timeout=2)
+                guard.stdout.close()
+
+
+if __name__ == '__main__':
+    signal.signal(signal.SIGTERM, stop_on_signal)
+    signal.signal(signal.SIGINT, stop_on_signal)
+    try:
+        main()
+    except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+        print(f'Screenshot failed: {error}', file=sys.stderr)
+        subprocess.run([NOCTALIA, 'msg', 'notification-show', 'Screenshot failed', str(error)],
+                       timeout=3, check=False, stdout=subprocess.DEVNULL)
+        sys.exit(1)

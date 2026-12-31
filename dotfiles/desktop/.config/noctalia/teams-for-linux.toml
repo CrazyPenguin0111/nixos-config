@@ -1,0 +1,6 @@
+# Follow the active Noctalia palette, including light/dark mode.
+[theme.templates.user.teams-for-linux]
+enabled = true
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/teams-for-linux.css"
+output_path = "$XDG_CONFIG_HOME/teams-for-linux/noctalia.css"
+# Teams reads the file on page load: Ctrl+R after a palette change.

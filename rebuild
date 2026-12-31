@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Usage: ./rebuild [switch|boot|test|build|dry-build|dry-activate] [extra flags]
+set -euo pipefail
+if [[ "$EUID" == 0 ]]; then
+  echo "Run as your desktop user. Activation requests sudo automatically." >&2
+  exit 1
+fi
+repo="$HOME/nixos-config"
+if [[ ${0##*/} == rebuild ]]; then
+  repo=$(dirname -- "$(realpath -- "$0")")
+fi
+machine="$HOME/.config/whiteout/host"
+action=switch
+case "${1:-}" in
+  switch|boot|test|build|dry-build|dry-activate) action=$1; shift ;;
+esac
+for file in layout.json printer.json; do
+  if [[ ! -r "$machine/$file" ]]; then
+    echo "Missing $machine/$file. See README.md for using the desktop on another host." >&2
+    exit 1
+  fi
+done
+extra=()
+case "$action" in
+  switch|test|boot|dry-activate) extra=(--elevate sudo) ;;
+esac
+exec nixos-rebuild "$action" --flake "$repo#whiteout" \
+  --override-input machine "path:$machine" --no-write-lock-file "${extra[@]}" "$@"

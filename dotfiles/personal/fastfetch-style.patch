@@ -1,0 +1,256 @@
+diff --git a/fetch.c b/fetch.c
+index a398de4..c31c699 100644
+--- a/fetch.c
++++ b/fetch.c
+@@ -1,3 +1,4 @@
++#define _GNU_SOURCE
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <math.h>
+@@ -13,6 +14,7 @@
+ #include <net/if.h>
+ #include <netinet/in.h>
+ #include <sys/ioctl.h>
++#include <sys/stat.h>
+ #include <sys/statvfs.h>
+ #include <sys/utsname.h>
+ #include <termios.h>
+@@ -887,7 +889,7 @@ static int PCOLOR[MAX_POINTS];
+ static int POINT_COUNT = 0;
+
+ // Fastfetch output storage
+-#define MAX_FETCH_LINES 32
++#define MAX_FETCH_LINES 64
+ #define MAX_LINE_LEN 512
+ static char fetch_lines[MAX_FETCH_LINES][MAX_LINE_LEN];
+ static int fetch_line_count = 0;
+@@ -918,6 +920,8 @@ enum {
+   F_POWERPROFILE,
+   F_LOCALE,
+   F_COLORS,
++  F_DATETIME,
++  F_INSTALLAGE,
+   F_COUNT
+ };
+
+@@ -936,6 +940,7 @@ static char custom_value[MAX_CUSTOM][256];
+ static int custom_count = 0;
+ static int is_refresh_pass = 0;     // 1 during the animation refresh tick
+ static char label_color[16] = "35"; // default magenta
++static int fastfetch_style = 0;
+ static int config_height = 0;       // 0 = auto (match info lines)
+ static float size_scale = 1.0f;
+ static float config_speed = 0.0f;
+@@ -986,6 +991,8 @@ static const struct {
+                  {"powerprofile", F_POWERPROFILE},
+                  {"locale", F_LOCALE},
+                  {"colors", F_COLORS},
++                 {"datetime", F_DATETIME},
++                 {"installage", F_INSTALLAGE},
+                  {NULL, 0}};
+
+ static void config_defaults(void) {
+@@ -1031,6 +1038,10 @@ static void load_config(void) {
+       continue;
+
+     // Check for key=value settings
++    if (strncmp(line, "style=", 6) == 0) {
++      fastfetch_style = strcmp(line + 6, "fastfetch") == 0;
++      continue;
++    }
+     if (strncmp(line, "label_color=", 12) == 0) {
+       char *val = line + 12;
+       strip_inline_hint(val);
+@@ -1273,6 +1284,45 @@ static void add_line(const char *line) {
+
+ static int box_width = 0; // >0 once box_wrap_lines() has run
+
++static void style_info_key(const char **label, const char **color) {
++  static const struct { const char *key, *color; } keys[F_COUNT] = {
++      [F_OS] = {" OS   ", "31"},
++      [F_KERNEL] = {" ├   ", "31"},
++      [F_PACKAGES] = {" ├   ", "31"},
++      [F_SHELL] = {" └   ", "31"},
++      [F_WM] = {" WM   ", "32"},
++      [F_THEME] = {" ├ 󰉼  ", "32"},
++      [F_ICONS] = {" ├ 󰀻  ", "32"},
++      [F_CURSOR] = {" ├   ", "32"},
++      [F_TERMINAL] = {" └   ", "32"},
++      [F_FONT] = {" ├   ", "32"},
++      [F_HOST] = {" PC   ", "33"},
++      [F_CPU] = {" ├   ", "33"},
++      [F_GPU] = {" ├ 󰢮  ", "33"},
++      [F_MEMORY] = {" ├   ", "33"},
++      [F_SWAP] = {" ├ 󰓡  ", "33"},
++      [F_DISK] = {" ├ 󰋊  ", "33"},
++      [F_DISPLAY] = {" └   ", "33"},
++      [F_UPTIME] = {" UP   ", "34"},
++      [F_DATETIME] = {" ├   ", "34"},
++      [F_INSTALLAGE] = {" └   ", "34"},
++  };
++  int id = current_field;
++  if (id < 0) {
++    if (strcmp(*label, "OS") == 0) id = F_OS;
++    else if (strcmp(*label, "Host") == 0) id = F_HOST;
++  }
++  if (id >= 0 && id < F_COUNT && keys[id].key) {
++    *label = keys[id].key;
++    *color = keys[id].color;
++  }
++}
++
++static void add_color_dots(void) {
++  add_line("\033[90m  \033[31m  \033[32m  \033[33m  "
++           "\033[34m  \033[35m  \033[36m  \033[37m \033[0m");
++}
++
+ static void add_info(const char *label, const char *fmt, ...) {
+   char val[MAX_LINE_LEN];
+   va_list ap;
+@@ -1280,9 +1330,12 @@ static void add_info(const char *label, const char *fmt, ...) {
+   vsnprintf(val, sizeof(val), fmt, ap);
+   va_end(ap);
+
++  const char *color = label_color;
++  if (fastfetch_style)
++    style_info_key(&label, &color);
+   char line[MAX_LINE_LEN];
+-  snprintf(line, sizeof(line), "\033[1;%sm%s\033[0m: %s", label_color, label,
+-           val);
++  snprintf(line, sizeof(line), "\033[1;%sm%s\033[0m%s%s", color, label,
++           fastfetch_style ? " ➜ " : ": ", val);
+
+   // Refresh tick: replace the field's line in place. Initial pass: always
+   // append a new line (so gathers that emit multiple rows, like multi-GPU,
+@@ -1315,7 +1368,7 @@ static void add_info(const char *label, const char *fmt, ...) {
+ // gather_*() calls, and shifts field_line[] so later live-refresh writes
+ // (see add_info above) land on the right row.
+ static void box_wrap_lines(void) {
+-  int start = 2; // 0 = title, 1 = separator underline
++  int start = fastfetch_style ? 5 : 2;
+   if (start >= fetch_line_count)
+     return;
+
+@@ -1411,6 +1464,10 @@ static void get_cmd_version(const char *bin, char *out, int outlen) {
+ }
+
+ static void gather_title(void) {
++  if (fastfetch_style) {
++    add_color_dots();
++    add_line("");
++  }
+   char user[64] = "";
+   char host[64] = "";
+   char *login = getlogin();
+@@ -1429,7 +1486,7 @@ static void gather_title(void) {
+   add_line(line);
+
+   // separator
+-  int title_len = strlen(user) + 1 + strlen(host);
++  int title_len = fastfetch_style ? 32 : (int)(strlen(user) + 1 + strlen(host));
+   char sep[MAX_LINE_LEN];
+   int sep_char_len = strlen(config_separator);
+   if (sep_char_len == 0)
+@@ -1441,6 +1498,8 @@ static void gather_title(void) {
+   }
+   sep[pos] = '\0';
+   add_line(sep);
++  if (fastfetch_style)
++    add_line("");
+ }
+
+ static void gather_os(void) {
+@@ -3386,6 +3445,32 @@ static void gather_locale(void) {
+     add_info("Locale", "%s", lang);
+ }
+
++static void gather_datetime(void) {
++  time_t now = time(NULL);
++  struct tm local;
++  char date[32];
++  if (localtime_r(&now, &local) &&
++      strftime(date, sizeof(date), "%Y-%m-%d", &local))
++    add_info("Date", "%s", date);
++}
++
++static void gather_installage(void) {
++  time_t birth = 0;
++#ifdef __linux__
++  struct statx info;
++  if (statx(AT_FDCWD, "/", AT_SYMLINK_NOFOLLOW, STATX_BTIME, &info) == 0 &&
++      (info.stx_mask & STATX_BTIME))
++    birth = info.stx_btime.tv_sec;
++#elif defined(__APPLE__)
++  struct stat info;
++  if (stat("/", &info) == 0)
++    birth = info.st_birthtimespec.tv_sec;
++#endif
++  time_t now = time(NULL);
++  if (birth > 0 && now >= birth)
++    add_info("Installed", "%lld days", (long long)((now - birth) / 86400));
++}
++
+ static int read_ini_key(const char *path, const char *section, const char *key,
+                         char *out, int maxlen) {
+   FILE *fp = fopen(path, "r");
+@@ -4142,7 +4227,7 @@ int main(int argc, char **argv) {
+           "    os, host, kernel, uptime, packages, shell, display, wm,\n"
+           "    displaymanager, theme, icons, font, cursor, terminal, cpu,\n"
+           "    gpu, memory, swap, disk, ip, battery, powerprofile, locale,\n"
+-          "    colors\n\n"
++          "    colors, datetime, installage\n\n"
+           "  Separators and custom fields:\n"
+           "    ---                      Blank line separator\n"
+           "    custom_Label=value       Static field (e.g. custom_Pronouns=he/him)\n\n"
+@@ -4150,6 +4235,7 @@ int main(int argc, char **argv) {
+           "    disk=/home               Show additional mount point\n"
+           "    disk=/data               (repeat for multiple mounts)\n\n"
+           "  Settings:\n"
++          "    style=fastfetch          Colored sections, icons, arrows and dots\n"
+           "    label_color=<color>      Label color (red, green, yellow, "
+           "blue,\n"
+           "                             magenta, cyan, white, or ANSI number)\n"
+@@ -4361,6 +4447,8 @@ int main(int argc, char **argv) {
+       [F_POWERPROFILE] = gather_powerprofile,
+       [F_LOCALE] = gather_locale,
+       [F_COLORS] = NULL,
++      [F_DATETIME] = gather_datetime,
++      [F_INSTALLAGE] = gather_installage,
+   };
+
+   for (int i = 0; i < F_COUNT; i++)
+@@ -4370,6 +4458,7 @@ int main(int argc, char **argv) {
+     gather_title();
+     for (int i = 0; i < field_count; i++) {
+       int id = field_order[i];
++      current_field = -1;
+       if (id == F_SEPARATOR) {
+         add_line("");
+       } else if (id >= F_CUSTOM_BASE && id < F_CUSTOM_BASE + MAX_CUSTOM) {
+@@ -4387,6 +4476,11 @@ int main(int argc, char **argv) {
+       }
+     }
+     current_field = -1;
++    if (fastfetch_style) {
++      add_line("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
++      add_line("");
++      add_color_dots();
++    }
+   }
+   if (config_box)
+     box_wrap_lines();
+@@ -4581,6 +4675,14 @@ int main(int argc, char **argv) {
+         current_field = F_BATTERY;
+         gather_battery();
+       }
++      if (field_line[F_DATETIME] >= 0) {
++        current_field = F_DATETIME;
++        gather_datetime();
++      }
++      if (field_line[F_INSTALLAGE] >= 0) {
++        current_field = F_INSTALLAGE;
++        gather_installage();
++      }
+       current_field = -1;
+       is_refresh_pass = 0;
+     }

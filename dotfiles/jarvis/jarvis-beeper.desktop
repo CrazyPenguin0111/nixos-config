@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Beeper
+Comment=Multi-account messaging for JARVIS
+Exec=/home/eugene/.local/bin/beeper %U
+Icon=internet-chat
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupWMClass=Beeper

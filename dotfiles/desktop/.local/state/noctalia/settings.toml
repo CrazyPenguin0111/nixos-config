@@ -1,0 +1,356 @@
+config_version = 20
+
+[audio]
+colorize_icons = true
+
+[bar.default]
+border_width = 2.5
+capsule = true
+center = [ "clock", "workspaces" ]
+concave_edge_corners = false
+end = [
+    "recorder",
+    "media",
+    "tray",
+    "notifications",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "cat",
+    "control-center",
+    "session"
+]
+font_family = "Adwaita Sans"
+margin_edge = 8
+margin_ends = 10
+radius = 23
+start = [
+    "launcher",
+    "wallpaper",
+    "activity",
+    "weather",
+    "bar_2",
+    "widget",
+    "airpods",
+    "bar",
+    "keybinds",
+    "bar_3",
+    "clipboard"
+]
+widget_spacing = 0
+
+[calendar]
+enabled = true
+
+[control_center]
+width = 790
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 32
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 96.0
+    box_width = 288.0
+    cx = 960.0
+    cy = 652.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        color = "tertiary"
+        font_family = ""
+        show_forecast = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 320.0
+    box_width = 448.0
+    cx = 960.0
+    cy = 444.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        clock_style = "digital"
+        color = "tertiary"
+        font_family = "Adwaita Sans"
+        format = "{:%I:%M}"
+
+[dock]
+auto_hide = true
+background_opacity = 0.7199999839067459
+border = "primary"
+border_width = 1.0
+colorize_icons = true
+concave_edge_corners = false
+enabled = true
+launcher_position = "start"
+main_axis_padding = 8
+margin_edge = 13
+margin_ends = 69
+pinned = [ "zen-beta", "discord", "kitty" ]
+radius = 32
+reserve_space = false
+show_dots = true
+
+[hot_corners.top_left]
+action = "window_switcher"
+
+[location]
+auto_locate = true
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1706.5001220703125
+    cy = 798.2222900390625
+    output = "DP-1"
+    placement_height = 960.0
+    placement_width = 3413.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[notification]
+colorize_icons = true
+
+[plugin_settings."eugene/jarvis"]
+history_position = "top_left"
+icon_size = 480
+
+[plugin_settings."felipeartur/ai-usagebar"]
+refresh_minutes = 1
+
+[plugin_settings."raycursive/discord-voice"]
+discord_binary = "@home@/.local/bin/vesktop"
+
+[plugin_settings."yugaaank/better-clock"]
+time_format = "{:%I:%M}"
+
+[plugins]
+enabled = [
+    "felipeartur/ai-usagebar",
+    "harveywuk/airpods",
+    "dmopp/nixos-updates",
+    "yugaaank/better-clock",
+    "yuuto/calculator",
+    "dotnetrob/cat",
+    "icefish/phone-connect",
+    "vn1k/cursor",
+    "raycursive/discord-voice",
+    "alexmnrs/github-activity",
+    "soul/umbriel-keybinds",
+    "yuki/lunar-workspaces",
+    "imjustdoingmypart/niri-animations",
+    "noctalia/screen_recorder",
+    "eugene/jarvis"
+]
+
+[shell]
+app_icon_color = "tertiary"
+corner_radius_scale = 2.0
+font_family = "Adwaita Sans"
+niri_overview_type_to_launch_enabled = true
+offline_mode = false
+polkit_agent = true
+polkit_colorize_icons = true
+screen_time_colorize_icons = true
+screen_time_enabled = true
+time_format = "{:%l:%M}"
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    app_grid = true
+    colorize_icons = true
+
+    [shell.panel]
+    control_center_placement = "floating"
+    control_center_position = "center"
+    floating_offset = 10
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
+
+    [shell.screen_corners]
+    enabled = true
+
+    [shell.window_switcher]
+    colorize_icons = true
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+custom_palette = "minecraft-mc"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "faithful"
+
+    [theme.templates]
+    builtin_ids = [
+        "alacritty",
+        "btop",
+        "cava",
+        "foot",
+        "gtk3",
+        "gtk4",
+        "ghostty",
+        "kcolorscheme",
+        "kitty",
+        "niri",
+        "qt",
+        "scroll",
+        "sway"
+    ]
+    community_ids = [
+        "codex",
+        "spicetify",
+        "ytm-player",
+        "zen-browser",
+        "discord",
+        "neovim",
+        "vscode",
+        "steam",
+        "fuzzel",
+        "fastfetch",
+        "obs",
+        "fzf",
+        "yazi"
+    ]
+
+[wallpaper]
+directory = "@home@/Pictures/wallpapers"
+fill_mode = "fit"
+
+    [wallpaper.default]
+    path = "@home@/Pictures/wallpapers/blue_grid.png"
+
+    [wallpaper.last]
+    path = "@home@/Pictures/wallpapers/blue_grid.png"
+
+    [wallpaper.monitors.DP-1]
+    path = "@home@/Pictures/wallpapers/blue_grid.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "@home@/Pictures/wallpapers/japan_pixelart.jpeg"
+
+[weather]
+unit = "imperial"
+
+[widget.active_window]
+colorize_icons = true
+
+[widget.activity]
+type = "alexmnrs/github-activity:activity"
+
+[widget.airpods]
+type = "harveywuk/airpods:airpods"
+
+[widget.bar]
+type = "felipeartur/ai-usagebar:bar"
+
+[widget.bar_2]
+type = "yuuto/calculator:bar"
+
+[widget.bar_3]
+type = "raycursive/discord-voice:bar"
+
+[widget.cat]
+type = "dotnetrob/cat:cat"
+
+[widget.clock]
+format = "{:%l:%M}"
+
+[widget.keybinds]
+type = "soul/umbriel-keybinds:bar"
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.tray]
+colorize_icons = true
+
+[widget.widget]
+type = "dmopp/nixos-updates:updates"
+
+[widget.workspaces]
+colorize_icons = true

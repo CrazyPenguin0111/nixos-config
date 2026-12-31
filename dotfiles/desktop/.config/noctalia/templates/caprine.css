@@ -1,0 +1,173 @@
+/*
+ * Noctalia palette for Caprine / Messenger.
+ * Edit this template; Noctalia regenerates custom.css when the palette changes.
+ * Caprine loads custom.css with each page load: Ctrl+R or F5 applies changes.
+ * Messenger tokens are scoped to its theme roots, including nested dialogs.
+ * Per-conversation outgoing colors and media-overlay colors remain intact.
+ */
+:root,
+html.__fb-dark-mode,
+html.__fb-light-mode,
+body,
+.__fb-dark-mode,
+.__fb-light-mode {
+  color-scheme: {{mode}} !important;
+  --noctalia-surface: {{colors.surface.default.hex}};
+  --noctalia-container-low: {{colors.surface_container_low.default.hex}};
+  --noctalia-container: {{colors.surface_container.default.hex}};
+  --noctalia-container-high: {{colors.surface_container_high.default.hex}};
+  --noctalia-container-highest: {{colors.surface_container_highest.default.hex}};
+  --noctalia-text: {{colors.on_surface.default.hex}};
+  --noctalia-muted: {{colors.on_surface_variant.default.hex}};
+  --noctalia-primary: {{colors.primary.default.hex}};
+  --noctalia-on-primary: {{colors.on_primary.default.hex}};
+  --noctalia-primary-container: {{colors.primary_container.default.hex}};
+  --noctalia-on-primary-container: {{colors.on_primary_container.default.hex}};
+  --noctalia-outline: {{colors.outline.default.hex}};
+  --noctalia-divider: {{colors.outline_variant.default.hex}};
+  --noctalia-inverse: {{colors.inverse_surface.default.hex}};
+  --noctalia-on-inverse: {{colors.inverse_on_surface.default.hex}};
+
+  /* Messenger surfaces, lists, dialogs and the conversation area. */
+  --web-wash: var(--noctalia-surface) !important;
+  --wash: var(--noctalia-container-high) !important;
+  --surface-background: var(--noctalia-surface) !important;
+  --card-background: var(--noctalia-container-low) !important;
+  --card-background-flat: var(--noctalia-container) !important;
+  --messenger-card-background: var(--noctalia-container-low) !important;
+  --mwp-header-background-color: var(--noctalia-container-low) !important;
+  --mwp-message-row-background: var(--noctalia-container-low) !important;
+  --messenger-reply-background: var(--noctalia-container-high) !important;
+  --chat-incoming-message-bubble-background-color: var(--noctalia-container-high) !important;
+  --chat-replied-message-background-color: var(--noctalia-container-highest) !important;
+  --comment-background: var(--noctalia-container-high) !important;
+  --comment-footer-background: var(--noctalia-container-highest) !important;
+  --attachment-footer-background: var(--noctalia-container-high) !important;
+  --popover-background: var(--noctalia-container) !important;
+  --nav-bar-background: var(--noctalia-container-low) !important;
+  --nav-bar-background-gradient: linear-gradient(to top, var(--noctalia-container-low), transparent) !important;
+  --nav-bar-background-gradient-wash: linear-gradient(to top, var(--noctalia-surface), transparent) !important;
+  --background-deemphasized: {{colors.on_surface.default.hex}}14 !important;
+  --hover-overlay: {{colors.on_surface.default.hex}}14 !important;
+  --press-overlay: {{colors.on_surface.default.hex}}1f !important;
+  --non-media-pressed: {{colors.on_surface.default.hex}}1f !important;
+  --divider: var(--noctalia-divider) !important;
+  --border-focused: var(--noctalia-primary) !important;
+  --popover-border-color: var(--noctalia-divider) !important;
+  --scroll-thumb: var(--noctalia-outline) !important;
+
+  /* Text and icons; fixed white text on photographs stays white. */
+  --primary-text: var(--noctalia-text) !important;
+  --primary-icon: var(--noctalia-text) !important;
+  --secondary-text: var(--noctalia-muted) !important;
+  --secondary-icon: var(--noctalia-muted) !important;
+  --section-header-text: var(--noctalia-muted) !important;
+  --list-cell-chevron: var(--noctalia-muted) !important;
+  --placeholder-text: var(--noctalia-muted) !important;
+  --placeholder-icon: var(--noctalia-muted) !important;
+  --placeholder-image: var(--noctalia-container-highest) !important;
+  --disabled-text: {{colors.on_surface.default.hex}}61 !important;
+  --disabled-icon: {{colors.on_surface.default.hex}}61 !important;
+  --blue-link: var(--noctalia-primary) !important;
+  --focus-ring-blue: var(--noctalia-primary) !important;
+  --primary-web-focus-indicator: var(--noctalia-primary) !important;
+  --text-highlight: {{colors.primary.default.hex}}40 !important;
+  --highlight-bg: var(--noctalia-primary-container) !important;
+  --hosted-view-selected-state: var(--noctalia-primary-container) !important;
+  --new-notification-background: var(--noctalia-primary-container) !important;
+
+  /* Paired foreground/background roles keep controls readable in both modes. */
+  --primary-button-background: var(--noctalia-primary) !important;
+  --primary-button-pressed: color-mix(in srgb, var(--noctalia-primary) 85%, var(--noctalia-on-primary)) !important;
+  --primary-button-text: var(--noctalia-on-primary) !important;
+  --primary-button-icon: var(--noctalia-on-primary) !important;
+  --primary-deemphasized-button-background: var(--noctalia-primary-container) !important;
+  --primary-deemphasized-button-pressed: var(--noctalia-primary-container) !important;
+  --primary-deemphasized-button-pressed-overlay: {{colors.on_primary_container.default.hex}}14 !important;
+  --primary-deemphasized-button-text: var(--noctalia-on-primary-container) !important;
+  --secondary-button-background: var(--noctalia-container-high) !important;
+  --secondary-button-background-floating: var(--noctalia-container-high) !important;
+  --secondary-button-pressed: var(--noctalia-container-highest) !important;
+  --secondary-button-text: var(--noctalia-text) !important;
+  --secondary-button-stroke: var(--noctalia-divider) !important;
+  --disabled-button-background: var(--noctalia-container) !important;
+  --disabled-button-text: {{colors.on_surface.default.hex}}61 !important;
+  --input-background: var(--noctalia-container) !important;
+  --input-background-disabled: var(--noctalia-container-low) !important;
+  --input-border-color: var(--noctalia-divider) !important;
+  --input-border-color-hover: var(--noctalia-outline) !important;
+  --input-label-color-highlighted: var(--noctalia-primary) !important;
+  --text-input-outside-label: var(--noctalia-text) !important;
+  --toggle-active-background: var(--noctalia-primary) !important;
+  --toggle-active-icon: var(--noctalia-on-primary) !important;
+  --toggle-active-text: var(--noctalia-on-primary) !important;
+  --toggle-button-active-background: var(--noctalia-primary-container) !important;
+  --radio-border-color: var(--noctalia-outline) !important;
+  --radio-border-color-selected: var(--noctalia-primary) !important;
+  --radio-checked-icon-color: var(--noctalia-primary) !important;
+  --progress-ring-blue-background: var(--noctalia-primary-container) !important;
+  --progress-ring-blue-foreground: var(--noctalia-primary) !important;
+  --progress-ring-neutral-background: var(--noctalia-container-highest) !important;
+  --progress-ring-neutral-foreground: var(--noctalia-muted) !important;
+  --toast-background: var(--noctalia-container-high) !important;
+  --toast-text: var(--noctalia-text) !important;
+  --toast-text-link: var(--noctalia-primary) !important;
+
+  /* Preserve Messenger's success, warning and active-status semantics. */
+  --negative: {{colors.error.default.hex}} !important;
+  --negative-background: {{colors.error_container.default.hex}} !important;
+
+  /* Caprine's own stylesheet uses these older variables. */
+  --base: var(--noctalia-surface) !important;
+  --base-ninety: {{colors.on_surface.default.hex}}e6 !important;
+  --base-seventy-five: {{colors.on_surface.default.hex}}bf !important;
+  --base-seventy: var(--noctalia-text) !important;
+  --base-fifty: var(--noctalia-muted) !important;
+  --base-fourty: var(--noctalia-muted) !important;
+  --base-thirty: var(--noctalia-muted) !important;
+  --base-twenty: {{colors.on_surface.default.hex}}33 !important;
+  --base-ten: {{colors.on_surface.default.hex}}1a !important;
+  --base-nine: {{colors.on_surface.default.hex}}17 !important;
+  --base-five: {{colors.on_surface.default.hex}}0d !important;
+  --container-color: var(--noctalia-container-low) !important;
+  --container-dark-color: var(--noctalia-surface) !important;
+  --list-header-color: var(--noctalia-container) !important;
+  --blue: var(--noctalia-primary) !important;
+  --selected-conversation-background: var(--noctalia-primary-container) !important;
+  --selected-conversation-background-inactive: var(--noctalia-container-high) !important;
+}
+
+/* Caprine adds/removes mode classes while Messenger updates the page.
+ * Outrank its html.dark-mode body rule so that class changes cannot switch
+ * the background from the palette's surface to its container color.
+ */
+html:root,
+html:root body,
+html:root.dark-mode body,
+html:root.light-mode body {
+  background: var(--noctalia-surface) !important;
+  color: var(--noctalia-text) !important;
+}
+
+/* Messenger can put this incoming-bubble token directly on chat containers. */
+[style*="--chat-incoming-message-bubble-background-color"] {
+  --chat-incoming-message-bubble-background-color: var(--noctalia-container-high) !important;
+}
+
+::selection {
+  background-color: var(--noctalia-primary-container);
+  color: var(--noctalia-on-primary-container);
+}
+
+/* Caprine paints scrollbars with inset shadows rather than backgrounds. */
+html ::-webkit-scrollbar-thumb {
+  box-shadow: inset 0 0 16px 16px var(--noctalia-outline) !important;
+}
+
+html ::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 16px 16px var(--noctalia-surface) !important;
+}
+
+html ::-webkit-scrollbar-track:hover {
+  box-shadow: inset 0 0 16px 16px var(--noctalia-container-high) !important;
+}

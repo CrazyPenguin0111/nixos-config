@@ -1,0 +1,24 @@
+# Modes, scales, and positions copied from niri/monitors.kdl.
+# Check connector names with `umbriel outputs` inside the Umbriel session.
+[output.DP-1]
+vrr = "fullscreen"
+hdr = "on"
+sdr_white = 550
+mode = "5120x1440@239.761"
+scale = 1.5
+
+[output.DP-3]
+mode = "1920x1080@75.000"
+transform = "normal"
+scale = 1.0
+position = [0, 0]
+workspaces = "dynamic"
+workspace_axis = "vertical"
+
+[output.eDP-1]
+mode = "2560x1440@120.030"
+transform = "normal"
+scale = 2.0
+position = [5120, 0]
+workspaces = "dynamic"
+workspace_axis = "vertical"

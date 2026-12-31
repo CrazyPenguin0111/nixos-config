@@ -1,0 +1,6 @@
+# Follow the active Noctalia palette, including light/dark mode.
+[theme.templates.user.zapzap]
+enabled = true
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/zapzap.css"
+output_path = "$XDG_DATA_HOME/ZapZap/customizations/global/css/noctalia.css"
+# ZapZap reads global custom CSS on page load: F5 after a palette change.

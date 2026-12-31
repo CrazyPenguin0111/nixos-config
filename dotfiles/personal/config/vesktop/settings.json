@@ -1,0 +1,35 @@
+{
+    "discordBranch": "stable",
+    "minimizeToTray": true,
+    "arRPC": true,
+    "splashColor": "rgb(243, 243, 244)",
+    "splashBackground": "rgb(13, 24, 48)",
+    "enableMenu": true,
+    "spellCheckLanguages": [
+        "en-US",
+        "en"
+    ],
+    "audio": {
+        "workaround": true
+    },
+    "webRTCIPHandlingPolicy": "default_public_and_private_interfaces",
+    "hardwareAcceleration": true,
+    "hardwareVideoAcceleration": false,
+    "hardwareVideoEncoding": false,
+    "nativeTitleBar": false,
+    "staticTitle": false,
+    "enableShadow": true,
+    "enableRoundedCorners": true,
+    "enableSplashScreen": true,
+    "splashTheming": true,
+    "tray": true,
+    "clickTrayToShowHide": false,
+    "disableMinSize": false,
+    "disableSmoothScroll": false,
+    "enableTaskbarFlashing": false,
+    "openLinksWithElectron": false,
+    "autoStartMinimized": false,
+    "splashPixelated": false,
+    "appBadge": true,
+    "transparencyOption": "none"
+}

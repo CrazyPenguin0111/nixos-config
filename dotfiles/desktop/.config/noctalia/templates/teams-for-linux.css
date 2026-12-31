@@ -1,0 +1,190 @@
+/*
+ * Noctalia palette for Teams for Linux (Fluent UI / Teams v2).
+ * Edit this template; Noctalia regenerates the application's CSS on palette changes.
+ * Teams reads it when the page loads. Restart Teams after initial setup; reload
+ * Teams to pick up later changes. Material roles support both light and dark mode.
+ */
+:root,
+body,
+.fui-FluentProvider {
+  color-scheme: {{mode}};
+  --noctalia-surface: {{colors.surface.default.hex}};
+  --noctalia-container-low: {{colors.surface_container_low.default.hex}};
+  --noctalia-container: {{colors.surface_container.default.hex}};
+  --noctalia-container-high: {{colors.surface_container_high.default.hex}};
+  --noctalia-container-highest: {{colors.surface_container_highest.default.hex}};
+  --noctalia-text: {{colors.on_surface.default.hex}};
+  --noctalia-muted: {{colors.on_surface_variant.default.hex}};
+  --noctalia-primary: {{colors.primary.default.hex}};
+  --noctalia-on-primary: {{colors.on_primary.default.hex}};
+  --noctalia-primary-container: {{colors.primary_container.default.hex}};
+  --noctalia-on-primary-container: {{colors.on_primary_container.default.hex}};
+  --noctalia-outline: {{colors.outline.default.hex}};
+  --noctalia-divider: {{colors.outline_variant.default.hex}};
+  --noctalia-inverse: {{colors.inverse_surface.default.hex}};
+  --noctalia-on-inverse: {{colors.inverse_on_surface.default.hex}};
+  --noctalia-primary-hover: color-mix(in srgb, var(--noctalia-primary) 90%, var(--noctalia-on-primary));
+  --noctalia-primary-pressed: color-mix(in srgb, var(--noctalia-primary) 80%, var(--noctalia-on-primary));
+
+  /* Fluent providers define their own variables, so override each provider. */
+  --colorNeutralForeground1: var(--noctalia-text) !important;
+  --colorNeutralForeground1Hover: var(--noctalia-text) !important;
+  --colorNeutralForeground1Pressed: var(--noctalia-text) !important;
+  --colorNeutralForeground1Selected: var(--noctalia-text) !important;
+  --colorNeutralForeground2: var(--noctalia-muted) !important;
+  --colorNeutralForeground2Hover: var(--noctalia-text) !important;
+  --colorNeutralForeground2Pressed: var(--noctalia-text) !important;
+  --colorNeutralForeground2Selected: var(--noctalia-text) !important;
+  --colorNeutralForeground2BrandHover: var(--noctalia-primary) !important;
+  --colorNeutralForeground2BrandPressed: var(--noctalia-primary) !important;
+  --colorNeutralForeground2BrandSelected: var(--noctalia-primary) !important;
+  --colorNeutralForeground3: var(--noctalia-muted) !important;
+  --colorNeutralForeground3Hover: var(--noctalia-text) !important;
+  --colorNeutralForeground3Pressed: var(--noctalia-text) !important;
+  --colorNeutralForeground3Selected: var(--noctalia-text) !important;
+  --colorNeutralForeground3BrandHover: var(--noctalia-primary) !important;
+  --colorNeutralForeground3BrandPressed: var(--noctalia-primary) !important;
+  --colorNeutralForeground3BrandSelected: var(--noctalia-primary) !important;
+  --colorNeutralForeground4: var(--noctalia-muted) !important;
+  --colorNeutralForeground5: var(--noctalia-muted) !important;
+  --colorNeutralForeground5Hover: var(--noctalia-text) !important;
+  --colorNeutralForeground5Pressed: var(--noctalia-text) !important;
+  --colorNeutralForeground5Selected: var(--noctalia-text) !important;
+  --colorNeutralForegroundDisabled: var(--noctalia-outline) !important;
+  --colorNeutralForegroundOnBrand: var(--noctalia-on-primary) !important;
+  --colorNeutralForegroundInverted: var(--noctalia-on-inverse) !important;
+  --colorNeutralForegroundInvertedHover: var(--noctalia-on-inverse) !important;
+  --colorNeutralForegroundInvertedPressed: var(--noctalia-on-inverse) !important;
+  --colorNeutralForegroundInvertedSelected: var(--noctalia-on-inverse) !important;
+  --colorNeutralForegroundInverted2: var(--noctalia-on-inverse) !important;
+  --colorNeutralForeground2Link: var(--noctalia-muted) !important;
+  --colorNeutralForeground2LinkHover: var(--noctalia-primary) !important;
+  --colorNeutralForeground2LinkPressed: var(--noctalia-primary) !important;
+  --colorNeutralForeground2LinkSelected: var(--noctalia-primary) !important;
+
+  --colorNeutralBackground1: var(--noctalia-container) !important;
+  --colorNeutralBackground1Hover: var(--noctalia-container-high) !important;
+  --colorNeutralBackground1Pressed: var(--noctalia-container-highest) !important;
+  --colorNeutralBackground1Selected: var(--noctalia-container-highest) !important;
+  --colorNeutralBackground2: var(--noctalia-container-low) !important;
+  --colorNeutralBackground2Hover: var(--noctalia-container) !important;
+  --colorNeutralBackground2Pressed: var(--noctalia-container-high) !important;
+  --colorNeutralBackground2Selected: var(--noctalia-container-high) !important;
+  --colorNeutralBackground3: var(--noctalia-surface) !important;
+  --colorNeutralBackground3Hover: var(--noctalia-container) !important;
+  --colorNeutralBackground3Pressed: var(--noctalia-container-high) !important;
+  --colorNeutralBackground3Selected: var(--noctalia-container-high) !important;
+  --colorNeutralBackground4: var(--noctalia-surface) !important;
+  --colorNeutralBackground4Hover: var(--noctalia-container-low) !important;
+  --colorNeutralBackground4Pressed: var(--noctalia-container) !important;
+  --colorNeutralBackground4Selected: var(--noctalia-container) !important;
+  --colorNeutralBackground5: var(--noctalia-surface) !important;
+  --colorNeutralBackground5Hover: var(--noctalia-container-low) !important;
+  --colorNeutralBackground5Pressed: var(--noctalia-container) !important;
+  --colorNeutralBackground5Selected: var(--noctalia-container) !important;
+  --colorNeutralBackground6: var(--noctalia-container-high) !important;
+  --colorNeutralBackground7Hover: var(--noctalia-container) !important;
+  --colorNeutralBackground7Pressed: var(--noctalia-container-high) !important;
+  --colorNeutralBackground8: var(--noctalia-container) !important;
+  --colorNeutralBackgroundInverted: var(--noctalia-inverse) !important;
+  --colorNeutralBackgroundInvertedHover: var(--noctalia-inverse) !important;
+  --colorNeutralBackgroundInvertedPressed: var(--noctalia-inverse) !important;
+  --colorNeutralBackgroundInvertedSelected: var(--noctalia-inverse) !important;
+  --colorNeutralBackgroundAlpha: {{colors.surface_container.default.hex}}80 !important;
+  --colorNeutralBackgroundAlpha2: {{colors.surface_container.default.hex}}b3 !important;
+  --colorNeutralBackgroundDisabled: var(--noctalia-container-low) !important;
+  --colorNeutralBackgroundDisabled2: var(--noctalia-container) !important;
+  --colorNeutralCardBackground: var(--noctalia-container) !important;
+  --colorNeutralCardBackgroundHover: var(--noctalia-container-high) !important;
+  --colorNeutralCardBackgroundPressed: var(--noctalia-container-highest) !important;
+  --colorNeutralCardBackgroundSelected: var(--noctalia-container-highest) !important;
+  --colorNeutralCardBackgroundDisabled: var(--noctalia-container-low) !important;
+  --colorSubtleBackgroundHover: var(--noctalia-container-high) !important;
+  --colorSubtleBackgroundPressed: var(--noctalia-container-highest) !important;
+  --colorSubtleBackgroundSelected: var(--noctalia-container-highest) !important;
+  --colorSubtleBackgroundLightAlphaHover: {{colors.on_surface.default.hex}}14 !important;
+  --colorSubtleBackgroundLightAlphaPressed: {{colors.on_surface.default.hex}}1f !important;
+
+  --colorBrandForeground1: var(--noctalia-primary) !important;
+  --colorBrandForeground2: var(--noctalia-on-primary-container) !important;
+  --colorBrandForeground2Hover: var(--noctalia-on-primary-container) !important;
+  --colorBrandForeground2Pressed: var(--noctalia-on-primary-container) !important;
+  --colorBrandForegroundLink: var(--noctalia-primary) !important;
+  --colorBrandForegroundLinkHover: var(--noctalia-primary) !important;
+  --colorBrandForegroundLinkPressed: var(--noctalia-primary) !important;
+  --colorBrandForegroundLinkSelected: var(--noctalia-primary) !important;
+  --colorCompoundBrandForeground1: var(--noctalia-primary) !important;
+  --colorCompoundBrandForeground1Hover: var(--noctalia-primary) !important;
+  --colorCompoundBrandForeground1Pressed: var(--noctalia-primary) !important;
+  --colorBrandBackground: var(--noctalia-primary) !important;
+  --colorBrandBackgroundHover: var(--noctalia-primary-hover) !important;
+  --colorBrandBackgroundPressed: var(--noctalia-primary-pressed) !important;
+  --colorBrandBackgroundSelected: var(--noctalia-primary-pressed) !important;
+  --colorBrandBackgroundStatic: var(--noctalia-primary) !important;
+  --colorBrandBackground2: var(--noctalia-primary-container) !important;
+  --colorBrandBackground2Hover: var(--noctalia-primary-container) !important;
+  --colorBrandBackground2Pressed: var(--noctalia-primary-container) !important;
+  --colorCompoundBrandBackground: var(--noctalia-primary) !important;
+  --colorCompoundBrandBackgroundHover: var(--noctalia-primary-hover) !important;
+  --colorCompoundBrandBackgroundPressed: var(--noctalia-primary-pressed) !important;
+  --colorBrandBackgroundInverted: var(--noctalia-inverse) !important;
+  --colorBrandBackgroundInvertedHover: var(--noctalia-inverse) !important;
+  --colorBrandBackgroundInvertedPressed: var(--noctalia-inverse) !important;
+  --colorBrandBackgroundInvertedSelected: var(--noctalia-inverse) !important;
+  --colorBrandForegroundInverted: {{colors.inverse_primary.default.hex}} !important;
+  --colorBrandForegroundInvertedHover: {{colors.inverse_primary.default.hex}} !important;
+  --colorBrandForegroundInvertedPressed: {{colors.inverse_primary.default.hex}} !important;
+
+  --colorNeutralStroke1: var(--noctalia-divider) !important;
+  --colorNeutralStroke1Hover: var(--noctalia-outline) !important;
+  --colorNeutralStroke1Pressed: var(--noctalia-outline) !important;
+  --colorNeutralStroke1Selected: var(--noctalia-outline) !important;
+  --colorNeutralStroke2: var(--noctalia-divider) !important;
+  --colorNeutralStroke3: var(--noctalia-divider) !important;
+  --colorNeutralStrokeDisabled: var(--noctalia-divider) !important;
+  --colorNeutralStrokeAccessible: var(--noctalia-outline) !important;
+  --colorNeutralStrokeAccessibleHover: var(--noctalia-muted) !important;
+  --colorNeutralStrokeAccessiblePressed: var(--noctalia-muted) !important;
+  --colorNeutralStrokeAccessibleSelected: var(--noctalia-primary) !important;
+  --colorBrandStroke1: var(--noctalia-primary) !important;
+  --colorBrandStroke2: var(--noctalia-primary-container) !important;
+  --colorBrandStroke2Hover: var(--noctalia-primary) !important;
+  --colorBrandStroke2Pressed: var(--noctalia-primary) !important;
+  --colorCompoundBrandStroke: var(--noctalia-primary) !important;
+  --colorCompoundBrandStrokeHover: var(--noctalia-primary) !important;
+  --colorCompoundBrandStrokePressed: var(--noctalia-primary) !important;
+  --colorStrokeFocus1: var(--noctalia-surface) !important;
+  --colorStrokeFocus2: var(--noctalia-primary) !important;
+  --colorScrollbarOverlay: var(--noctalia-outline) !important;
+  --colorNeutralStencil1: var(--noctalia-container-highest) !important;
+  --colorNeutralStencil2: var(--noctalia-container-high) !important;
+
+  /* Retain Teams' success/warning/presence meanings; use the palette's error role. */
+  --colorStatusDangerForeground1: {{colors.error.default.hex}} !important;
+  --colorStatusDangerForeground2: {{colors.on_error_container.default.hex}} !important;
+  --colorStatusDangerBackground1: {{colors.error_container.default.hex}} !important;
+  --colorStatusDangerBackground2: {{colors.error_container.default.hex}} !important;
+  --colorStatusDangerBorder1: {{colors.error.default.hex}} !important;
+  --colorStatusDangerBorder2: {{colors.error.default.hex}} !important;
+}
+
+/* Providers inherit some text colors instead of using individual tokens. */
+html,
+body,
+.fui-FluentProvider {
+  background-color: var(--noctalia-surface) !important;
+  color: var(--noctalia-text) !important;
+}
+
+::selection {
+  background-color: var(--noctalia-primary-container);
+  color: var(--noctalia-on-primary-container);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--noctalia-outline) !important;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--noctalia-surface) !important;
+}

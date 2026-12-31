@@ -1,0 +1,5 @@
+[calendar.account.jarvis_local]
+type = "vdir"
+name = "J.A.R.V.I.S Local"
+path = "~/.local/share/noctalia-jarvis/calendar"
+calendars = []

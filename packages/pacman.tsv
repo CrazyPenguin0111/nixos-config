@@ -1,0 +1,291 @@
+package	arch_version	explicit	foreign	handling	nix_target_or_note
+accountsservice	26.27.3-1.1	yes	no	module	Desktop accounts integration
+ai-usagebar-bin	1.64.0-1.1	yes	yes	module	AI UsageBar 1.64.0 CLI and TUI in modules/desktop.nix
+alacritty	0.17.0-1.2	yes	no	package	alacritty
+alsa-firmware	1.2.4-4	yes	no	module	Redistributable firmware
+alsa-plugins	1:1.2.12-6.1	yes	no	module	PipeWire, ALSA and WirePlumber
+alsa-utils	1.2.16-1.1	yes	no	package	alsa-utils
+anyps5	0.1.1-1.1	yes	yes	omitted	No direct equivalent found in the selected package set
+asciiquarium	1.1-8	yes	no	package	asciiquarium
+aspnet-runtime-10.0	10.0.16.sdk116-1	yes	no	module	dotnet-aspnetcore_10
+awesome-terminal-fonts	1.1.0-5	yes	no	substitute	Font Awesome, Powerline and Meslo Nerd Font
+bambustudio-bin	02.09.01.70-1	yes	yes	package	bambu-studio
+base	3-4	yes	no	distribution	NixOS base and development tools
+base-devel	1-2	yes	no	distribution	NixOS base and development tools
+bash-completion	2.19.0-1	yes	no	module	NixOS system tools
+bind	9.20.32-1.1	yes	no	package	bind
+blueman	2.4.6-2.1	yes	no	module	services.blueman
+bluetui	0.8.3-1.1	yes	no	package	bluetui
+bluez	5.88-1.1	yes	no	module	hardware.bluetooth
+bluez-hid2hci	5.88-1.1	yes	no	module	hardware.bluetooth
+bluez-libs	5.88-1.1	yes	no	module	hardware.bluetooth
+bluez-obex	5.88-1.1	yes	no	module	hardware.bluetooth
+bluez-utils	5.88-1.1	yes	no	module	hardware.bluetooth
+bottles	2:67.12-1	yes	yes	package	bottles
+btop	1.4.8-1.1	yes	no	package	btop
+btrfs-assistant	3.1.0-1.1	yes	no	package	btrfs-assistant
+btrfs-progs	7.3-1	yes	no	package	btrfs-progs
+cachyos-fish-config	16-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-hello	0.28.2-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-hooks	2026.12.25-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-kernel-manager	1.19.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-keyring	20240331-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-micro-settings	1.0.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-mirrorlist	27-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-niri-noctalia	1.4.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-packageinstaller	2.1.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-plymouth-bootanimation	4-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-plymouth-theme	1-2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-rate-mirrors	27-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-settings	1:1.5.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-snapper-support	1.0.2-2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-v3-mirrorlist	27-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-v4-mirrorlist	27-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-wallpapers	r23.964263e-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cachyos-zsh-config	1.0.3-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+caddy	2.11.8-1.1	yes	no	package	caddy
+cantarell-fonts	1:0.311-1	yes	no	package	cantarell-fonts
+cava	1.0.0-2.1	yes	no	package	cava
+celluloid	0.30-2.1	yes	no	package	celluloid
+chatgpt-bin	26.1218.102019-1	yes	no	package	chatgpt
+cheatengine-bin	7.7.3-3	yes	yes	omitted	Nixpkgs marks cheat-engine insecure
+chwd	1.25.0-2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+cliphist	1:0.7.0-2.1	yes	no	package	cliphist
+cmatrix	2.0-4.1	yes	no	package	cmatrix
+cockpit	375-1.1	yes	no	module	services.cockpit and plugins
+cockpit-files	49-1	yes	no	module	services.cockpit and plugins
+cockpit-storaged	375-1.1	yes	no	module	services.cockpit and plugins
+cpupower	7.4-1	yes	no	package	config.boot.kernelPackages.cpupower
+cryptsetup	2.8.9-1.1	yes	no	package	cryptsetup
+cuda	13.5.1-1	yes	no	package	cudaPackages.cudatoolkit
+cups	2:2.4.21-1	yes	no	module	services.printing
+cups-filters	2.0.1-3.1	yes	no	module	services.printing
+cups-pdf	3.1.0-1.1	yes	no	module	services.printing.cups-pdf
+deepseek-harness-bin	0.4.0rc.2-1	yes	yes	package	deepseek-harness
+device-mapper	2.03.44-1.1	yes	no	module	lvm2
+diffutils	3.12-2.1	yes	no	package	diffutils
+discord	1:1.0.177-2	yes	no	package	discord
+dmidecode	3.7-1	yes	no	package	dmidecode
+dmraid	1.0.0.rc16.3-15.1	yes	no	package	dmraid
+dnsmasq	2.93-2.1	yes	no	package	dnsmasq
+dosfstools	4.2-5.1	yes	no	package	dosfstools
+dotnet-runtime	11.0.1.sdk101-1	yes	no	module	dotnet-sdk_11
+dotnet-runtime-3.1-bin	3.1.32.sdk426-1.1	no	yes	omitted	No direct equivalent found in the selected package set
+dotnet-runtime-9.0	9.0.22.sdk123-2	no	yes	module	dotnet-sdk_9
+dotnet-sdk-3.1-bin	3.1.32.sdk426-1.1	yes	yes	omitted	No direct equivalent found in the selected package set
+dotnet-sdk-9.0	9.0.22.sdk123-2	yes	yes	module	dotnet-sdk_9
+dotnet-targeting-pack-3.1-bin	3.1.32.sdk426-1	no	yes	omitted	No direct equivalent found in the selected package set
+dotnet-targeting-pack-9.0	9.0.22.sdk123-2	no	yes	module	dotnet-sdk_9
+downgrade	12.0.4-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+duf	0.9.1-1.1	yes	no	package	duf
+e2fsprogs	1.47.4-1.1	yes	no	package	e2fsprogs
+efibootmgr	18-4.1	yes	no	package	efibootmgr
+efitools	1.9.2-8.1	yes	no	package	efitools
+egl-wayland	4:1.1.24-1.1	yes	no	module	hardware.nvidia and hardware.graphics
+endcord	1.6.0-1	yes	yes	omitted	No direct equivalent found in the selected package set
+eog	50.4-1.1	yes	no	package	eog
+ethtool	1:7.2-1.1	yes	no	package	ethtool
+evtest	1.36-1.1	yes	no	package	evtest
+exfatprogs	1.4.5-1.1	yes	no	package	exfatprogs
+f2fs-tools	1.17.0-1.1	yes	no	package	f2fs-tools
+fastfetch	2.73.1-1.1	yes	no	module	Home Manager fastfetch
+fetch-git	2.3.0.r26.g1e0f767-1	yes	yes	module	Home Manager local fetch
+ffmpegthumbnailer	2.4.3-1.1	yes	no	package	ffmpegthumbnailer
+filezilla	3.72.1-4.1	yes	no	package	filezilla
+firefox	162.0.2-1.1	yes	no	package	firefox
+flat-remix-git	20251119.r0.ge7de6c346-1	yes	yes	substitute	flat-remix-icon-theme
+flatpak	1:1.18.6-1.1	yes	no	module	services.flatpak
+fsarchiver	0.8.9-1.1	yes	no	package	fsarchiver
+fvs2	0.11.0-1	no	yes	package	fvs2
+gamescope	3.17.4-2	yes	no	module	programs.gamescope
+gcc15	15.3.0+r0.g4db0e8df15be-2	no	yes	distribution	Dependency closures use the toolchain selected by Nixpkgs
+gcc15-libs	15.3.0+r0.g4db0e8df15be-2	no	yes	distribution	Dependency closures use the toolchain selected by Nixpkgs
+geekbench	7.1.0-2	yes	no	package	geekbench
+git	2.98.0-2	yes	no	package	git
+github-cli	2.108.0-1	yes	no	package	gh
+glances	5.0.1-1	yes	no	package	glances
+globalprotect-openconnect-git	3.8.0.r7.gc40853e-1	yes	yes	substitute	gpclient, gpauth and openconnect CLI
+gpu-screen-recorder	6.2.4-1.1	yes	no	module	programs.gpu-screen-recorder
+gst-libav	1.28.10-3	yes	no	package	gst_all_1.gst-libav
+gst-plugin-pipewire	1:1.6.12-1	yes	no	module	PipeWire, ALSA and WirePlumber
+gst-plugins-bad	1.28.10-3	yes	no	package	gst_all_1.gst-plugins-bad
+gst-plugins-ugly	1.28.10-3	yes	no	package	gst_all_1.gst-plugins-ugly
+gtk2	2.24.33-6	yes	no	omitted	Nixpkgs marks GTK 2 broken
+guvcview	2.2.2-4.1	yes	no	package	guvcview
+hdparm	9.65-3.1	yes	no	package	hdparm
+hplip	2:3.26.10-2.1	yes	no	module	services.printing
+hrdr-bin	0.39.0-1	yes	yes	omitted	No direct equivalent found in the selected package set
+hwdetect	2026.10.01.1149-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+hwinfo	26.0-1.1	yes	no	package	hwinfo
+i2c-tools	4.4-4.1	yes	no	package	i2c-tools
+icloud-for-linux-git	r38.66d3cd9-1	yes	yes	omitted	No direct equivalent found in the selected package set
+inetutils	2.8-1.1	yes	no	package	inetutils
+inkscape	1.4.4-10.1	yes	no	package	inkscape
+intel-lpmd	0.1.2-1	yes	no	module	services.intel-lpmd
+intel-ucode	20261110-1	yes	no	module	hardware.cpu.intel.updateMicrocode
+iwd	3.12-2.1	yes	no	package	iwd
+jdk21-openjdk	21.0.13.1.u2-1	yes	no	module	jdk21 via JAVA_21_HOME
+jdk8-openjdk	8.514.u01-1	yes	no	module	programs.java with jdk8
+jfsutils	1.1.15-9.1	yes	no	package	jfsutils
+jstest-gtk-git	0.1.0.r163.gd910b1c-2	yes	yes	package	jstest-gtk
+kate	26.12.0-1.1	yes	no	package	kdePackages.kate
+kdenlive	26.12.0-2.1	yes	no	package	kdePackages.kdenlive
+kitty	0.51.1-1.1	yes	no	package	kitty
+ktorrent	26.12.0-1.1	yes	no	package	kdePackages.ktorrent
+lact	0.10.1-2.1	yes	no	module	services.lact
+less	1:710-1.1	yes	no	package	less
+lib32-gtk2	2.24.33-5	yes	yes	omitted	Nixpkgs marks GTK 2 broken
+lib32-nvidia-utils	620.85.02-1	yes	no	module	hardware.nvidia and hardware.graphics
+lib32-opencl-nvidia	620.85.02-1	yes	no	module	hardware.nvidia and hardware.graphics
+lib32-vulkan-icd-loader	1.4.370.0-1	yes	no	module	hardware.nvidia and hardware.graphics
+libdvdcss	1.6.0-1.1	yes	no	package	libdvdcss
+libgsf	1.14.62-1.1	yes	no	package	libgsf
+libopenraw	0.3.7-2.1	yes	no	package	libopenraw
+libva-nvidia-driver	0.0.19-1.1	yes	no	module	hardware.nvidia and hardware.graphics
+limine	12.12.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+limine-mkinitcpio-hook	1.41.2-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+limine-snapper-sync	1.33.3-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+linux-cachyos	7.4.0-6	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+linux-cachyos-headers	7.4.0-6	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+linux-cachyos-lts	6.18.68-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+linux-cachyos-lts-headers	6.18.68-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+linux-firmware	1:20261224-3	yes	no	module	Redistributable firmware
+linux-zen	7.3.11.zen1-2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+linux-zen-headers	7.3.11.zen1-2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+logrotate	3.22.0-1.1	yes	no	module	NixOS system tools
+lsb-release	2.0.r55.a25a4fc-1	yes	no	package	lsb-release
+lsd	1.2.0-2.1	yes	no	module	Home Manager lsd
+lsscsi	0.32-2.2	yes	no	package	lsscsi
+luciole-git	0.1.0.r493.gb712149b0-1	yes	yes	package	luciole
+lvm2	2.03.44-1.1	yes	no	package	lvm2
+man-db	2.13.3-1.1	yes	no	module	NixOS system tools
+man-pages	6.20-1	yes	no	package	man-pages
+mangohud	0.8.4-1.1	yes	no	package	mangohud
+mdadm	4.6-2	yes	no	package	mdadm
+meld	3.24.1-1	yes	no	package	meld
+mesa-utils	9.0.0-7.1	yes	no	package	mesa-demos
+micro	2.0.15-3.1	yes	no	package	micro
+mkinitcpio	42.2-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+modemmanager	1.24.2-2.1	yes	no	module	NetworkManager
+moonlight-qt	6.2.0-3.1	yes	no	package	moonlight-qt
+mtools	1:4.0.50-1.1	yes	no	package	mtools
+nano	9.4-1.1	yes	no	package	nano
+nano-syntax-highlighting	2026.12.01-1	yes	no	package	nano-syntax-highlighting
+ncdu	2.9.2-1.1	yes	no	package	ncdu
+neovim	0.13.0-1.1	yes	no	package	neovim
+netctl	1.29-2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+networkmanager	1.58.1-3	yes	no	module	NetworkManager
+networkmanager-openvpn	1.12.5-2.1	yes	no	module	NetworkManager
+nfs-utils	3.2.1-1.1	yes	no	package	nfs-utils
+nilfs-utils	2.3.1-1.1	yes	no	package	nilfs-utils
+noctalia-greeter	1.7.3-1.1	yes	no	module	services.displayManager.noctalia-greeter
+noctalia-shell	5.7.0-1	yes	yes	substitute	programs.noctalia
+nodejs-lts-iron	20.20.2-2	no	yes	substitute	nodejs_22
+noto-fonts	1:2026.12.01-1	yes	no	package	noto-fonts
+noto-fonts-cjk	20240730-1	yes	no	package	noto-fonts-cjk-sans noto-fonts-cjk-serif
+noto-fonts-emoji	1:20260924-1	yes	no	package	noto-fonts-color-emoji
+nss-mdns	0.15.1-3.1	yes	no	module	services.avahi
+nvidia-open-dkms	620.85.02-2	yes	no	module	hardware.nvidia and hardware.graphics
+nvidia-settings	620.85.02-1	yes	no	module	hardware.nvidia and hardware.graphics
+nvidia-utils	620.85.02-2	yes	no	module	hardware.nvidia and hardware.graphics
+nvtop	4.0.0-1.1	yes	no	package	nvtop
+nwg-look	1.2.1-1.1	yes	no	package	nwg-look
+odysseus-ai	2026.12.22.a529df63-1	yes	yes	omitted	No direct equivalent found in the selected package set
+ollama-cuda	0.40.26-1.1	yes	no	module	services.ollama with ollama-cuda
+onlyoffice-bin	10.0.0-1	yes	no	package	onlyoffice-desktopeditors
+openai-codex	0.180.0-1.1	yes	no	package	codex
+opencl-nvidia	620.85.02-2	yes	no	module	hardware.nvidia and hardware.graphics
+openrgb	1.1-1.1	yes	no	module	openrgb and udev rules
+openrgb-plugin-scheduler-next-git	1.0.1.g17cdad0-1	yes	yes	omitted	No direct equivalent found in the selected package set
+openssh	10.6p2-1.1	yes	no	module	services.openssh
+os-prober	1.85-1.1	yes	no	package	os-prober
+pacman-contrib	1.13.1-1.2	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+partitionmanager	26.12.0-1.1	yes	no	package	kdePackages.partitionmanager
+pavucontrol	1:6.2-2.1	yes	no	package	pavucontrol
+perl	5.44.0-1.1	yes	no	package	perl
+phoronix-test-suite	10.8.4-2	yes	yes	package	phoronix-test-suite
+pipewire-alsa	1:1.6.12-1	yes	no	module	PipeWire, ALSA and WirePlumber
+pipewire-pulse	1:1.6.12-1	yes	no	module	PipeWire, ALSA and WirePlumber
+pipewire-zeroconf	1:1.6.12-1	yes	no	module	PipeWire, ALSA and WirePlumber
+pkgfile	28-1.1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+plocate	1.1.25-1.1	yes	no	package	plocate
+plymouth	26.134.222-6	yes	no	module	boot.plymouth
+poketex	1.17.0-2.1	yes	no	omitted	No direct equivalent found in the selected package set
+poppler-glib	26.12.0-1.1	yes	no	package	poppler-utils
+power-profiles-daemon	0.30-4	yes	no	module	services.power-profiles-daemon
+prismlauncher	12.0.0-1.1	yes	no	package	prismlauncher
+proton-ge-custom-bin	1:GE_Proton11_20-1	yes	yes	module	programs.steam with proton-ge-bin
+protonhax	1.0.5-4	yes	yes	omitted	No direct equivalent found in the selected package set
+protontricks	1.15.2-1	yes	no	package	protontricks
+pv	1.12.7-1.1	yes	no	package	pv
+pycharm	2026.3.2-1	yes	yes	package	pycharm
+pymol	3.1.0-6	yes	no	package	pymol
+python	3.14.10-4	yes	no	module	python3.withPackages
+python-defusedxml	0.7.1-8	yes	no	module	python3Packages.defusedxml
+python-httpx	0.29.0-1	yes	no	module	python3Packages.httpx
+python-packaging	26.4-1	yes	no	module	python3Packages.packaging
+python-pip	26.3.1-1	yes	no	module	python3Packages.pip
+python-pyqt5	5.15.13-2	yes	no	module	python3Packages.pyqt5
+python-reportlab	5.2.0-1	yes	no	module	python3Packages.reportlab
+qogir-cursor-theme	2025.02.15-2	yes	yes	substitute	Qogir Ubuntu white cursor variant
+r2modman-bin	3.2.23-1	yes	yes	package	r2modman
+rbutil	1.5.1-3.1	yes	no	package	rockbox-utility
+realtime-privileges	5-1	yes	no	module	security.rtkit
+rebuild-detector	4.4.5-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+reflector	2023-5	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+rider	1:2026.3.2-1	yes	yes	package	rider
+ripgrep	16.0.0-1	yes	no	package	ripgrep
+rsync	3.5.3-1.1	yes	no	package	rsync
+s-nail	14.9.25-2.1	yes	no	substitute	mailutils
+sc-controller	1.1.0-1.1	yes	no	package	sc-controller
+screen	5.0.4-1.1	yes	no	package	screen
+sddm	0.21.0-8.1	yes	no	distribution	Noctalia greeter via greetd, SDDM was inactive
+sddm-conf-git	0.4.1.r0.g4313fe7-1	yes	yes	distribution	Noctalia greeter via greetd, SDDM was inactive
+sddm-theme-noctalia-git	r27.3a717c3-1	yes	yes	distribution	Noctalia greeter via greetd, SDDM was inactive
+sg3_utils	1.49-1.1	yes	no	package	sg3_utils
+shelly	3.4.4-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+slack-desktop	4.53.304-1	yes	yes	package	slack
+smartmontools	7.5-2.1	yes	no	package	smartmontools
+snapper	0.13.2-3.1	yes	no	distribution	NixOS system generations, independent data backups still required
+sof-firmware	2026.09.2-1	yes	no	module	Redistributable firmware
+spicetify-cli	2.46.7-2	yes	yes	package	spicetify-cli
+spotify	1:1.3.12.2781-1	yes	yes	package	spotify
+steam	1.0.0.87-3	yes	no	module	programs.steam with proton-ge-bin
+sudo	1.9.17.p2-7.1	yes	no	module	NixOS system tools
+sunshine	2026.1227.43211-1	yes	no	module	services.sunshine
+sysfsutils	2.1.1-2.2	yes	no	package	sysfsutils
+tailscale	1.106.6-1.1	yes	no	module	services.tailscale
+teams-for-linux	2.37.0-1	yes	no	package	teams-for-linux
+texinfo	7.3-3.1	yes	no	package	texinfo
+ttf-bitstream-vera	1.10-16	yes	no	package	ttf-bitstream-vera
+ttf-dejavu	2.37+18+g9b5d1b2f-8	yes	no	package	dejavu_fonts
+ttf-liberation	2.1.5-2	yes	no	package	liberation_ttf
+ttf-meslo-nerd	3.5.1-2	yes	no	package	nerd-fonts.meslo-lg
+ttf-opensans	3.003-1	yes	no	package	open-sans
+ufw	0.36.2-7	yes	no	distribution	NixOS firewall rules
+ufw-extras	1.3.0-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+umbriel-git	1:0.1.0.r1563.d3c8592-1.2	yes	yes	module	programs.umbriel and portal
+unrar	1:7.3.3-1.1	yes	no	package	unrar
+unzip	6.0-23.1	yes	no	package	unzip
+usb_modeswitch	2.6.3.20261111-1.1	yes	no	package	usb-modeswitch
+usbutils	020-1.1	yes	no	package	usbutils
+vesktop-bin	1.7.3-2	yes	no	package	vesktop
+vim	9.2.1611-1.1	yes	no	package	vim
+vlc-plugins-all	3.0.24-8.1	yes	no	package	vlc
+vulkan-icd-loader	1.4.370.0-1.1	yes	no	module	hardware.nvidia and hardware.graphics
+waypipe	0.11.4-1	yes	no	package	waypipe
+wget	1.25.0-6.1	yes	no	package	wget
+which	2.26-1.1	yes	no	package	which
+wireplumber	0.5.21-1.1	yes	no	module	PipeWire, ALSA and WirePlumber
+wpa_supplicant	2:2.12.2-1.1	yes	no	module	NetworkManager
+xdg-desktop-portal-umbriel-git	0.1.0.r73.5695142-1.1	no	yes	module	programs.umbriel and portal
+xdg-user-dirs	0.20-1.1	yes	no	package	xdg-user-dirs
+xfsprogs	7.3.0-1.1	yes	no	package	xfsprogs
+xivlauncher	1:1.4.0-2.1	yes	yes	package	xivlauncher
+xl2tpd	1.3.21-1.1	yes	no	package	xl2tpd
+xpadneo-dkms	0.10.6-1	yes	no	module	hardware.xpadneo
+yay	13.1.1-1	yes	no	distribution	CachyOS or Arch-specific tooling, boot assets or alternate kernel
+yazi	26.9.1-2.1	yes	no	package	yazi
+ytmdesktop	2.1.0-1	yes	yes	package	ytmdesktop
+zapzap	7.5.3-1	yes	yes	package	zapzap
+zen-browser-bin	1.28b-1	yes	no	module	zen-browser flake input

@@ -1,0 +1,23 @@
+# Migrated from ~/.config/niri on 2026-11-11.
+# Edit the section files below; validate with `umbriel config validate`.
+# Reference: https://docs.noctalia.dev/umbriel/configuration/
+
+[include]
+files = [
+    "system.toml",
+    "input.toml",
+    "monitors.toml",
+    "layout.toml",
+    "window-rules.toml",
+    "keybinds.toml",
+    "theme.toml",
+]
+
+# Noctalia can generate this file when its Umbriel theme template is enabled.
+# It overrides the copied fallback palette in theme.toml.
+[include.optional]
+files = ["noctalia.toml"]
+
+# Niri's renderer/debug options and layer place-within-backdrop rule have no
+# direct TOML equivalents here. Umbriel retains its own GPU/renderer defaults.
+# See keybinds.toml for the four Niri actions without direct equivalents.

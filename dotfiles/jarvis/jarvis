@@ -1,0 +1,36 @@
+#!/bin/sh
+jarvis_command="${1:-show}"
+case "$jarvis_command" in
+    show|hide)
+        exec noctalia msg plugin eugene/jarvis:bridge all "$jarvis_command-widget"
+        ;;
+    chat|settings|messaging)
+        exec noctalia msg panel-toggle "eugene/jarvis:$jarvis_command"
+        ;;
+    restart|reload)
+        shift
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/runtime_control.py" "$jarvis_command" "$@"
+        ;;
+    runtime-status)
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/runtime_control.py" status
+        ;;
+    location)
+        shift
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/location_control.py" "$@"
+        ;;
+    music)
+        shift
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/music_control.py" "$@"
+        ;;
+    desktop)
+        shift
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/desktop_control.py" "$@"
+        ;;
+    messaging-setup)
+        shift
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/messaging_setup.py" "$@"
+        ;;
+    *)
+        exec "$CONDA_PREFIX/bin/python" "$HOME/.local/share/noctalia/plugins/jarvis/backend.py" request "$@"
+        ;;
+esac

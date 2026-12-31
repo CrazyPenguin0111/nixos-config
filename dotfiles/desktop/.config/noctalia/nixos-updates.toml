@@ -1,0 +1,5 @@
+[plugin_settings."dmopp/nixos-updates"]
+flake_dir = "@home@/nixos-config"
+nixos_configuration = "whiteout"
+check_packages = false
+cleanup_button = false

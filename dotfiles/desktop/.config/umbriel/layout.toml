@@ -1,0 +1,37 @@
+[layout]
+mode = "scrolling"
+gap = 16
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+center_underfull_strip = false
+
+[appearance]
+prefer_no_csd = true
+corner_radius = 12
+# Use window borders for Niri's 4px focus ring; unfocused borders are hidden
+# by window-rules.toml. Umbriel does not have a separate Niri-style focus ring.
+border_width = 4
+outer_border_width = 0
+
+[appearance.shadow]
+enabled = false
+
+# Niri had no blur enabled.
+[appearance.blur]
+enabled = false
+
+[animation]
+enabled = true
+
+# Keep one desktop wallpaper behind transparent workspace previews.
+[overview]
+workspace_wallpaper = false
+
+# Preserve Niri's top-left overview hot corner.
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"

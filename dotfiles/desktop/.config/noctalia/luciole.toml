@@ -1,0 +1,6 @@
+# Regenerate Luciole's palette whenever Noctalia's wallpaper colors change.
+# This Noctalia installation predates the built-in Luciole template.
+[theme.templates.user.luciole]
+enabled = true
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/luciole-colors.toml"
+output_path = "$XDG_CONFIG_HOME/luciole/colors.toml"

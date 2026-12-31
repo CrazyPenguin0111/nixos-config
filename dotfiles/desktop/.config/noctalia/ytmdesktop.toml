@@ -1,0 +1,6 @@
+# Regenerate YTMDesktop's live CSS whenever Noctalia's palette changes.
+# The palette follows the desktop wallpaper (theme.source = "wallpaper").
+[theme.templates.user.ytmdesktop]
+enabled = true
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/ytmdesktop.css"
+output_path = "$XDG_CONFIG_HOME/YouTube Music Desktop App/noctalia.css"

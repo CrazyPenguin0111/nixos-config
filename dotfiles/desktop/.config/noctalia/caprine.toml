@@ -1,0 +1,7 @@
+# Follow the active Noctalia palette in the installed Caprine Flatpak.
+[theme.templates.user.caprine]
+enabled = true
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/caprine.css"
+output_path = "~/.var/app/com.sindresorhus.Caprine/config/Caprine/custom.css"
+requires_path = "~/.var/app/com.sindresorhus.Caprine/config/Caprine"
+# Caprine reads custom.css on page load: Ctrl+R or F5 after palette changes.

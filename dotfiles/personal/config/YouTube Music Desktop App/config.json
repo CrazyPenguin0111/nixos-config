@@ -1,0 +1,41 @@
+{
+  "appearance": {
+    "alwaysShowVolumeSlider": false,
+    "customCSSEnabled": true,
+    "customCSSPath": "@configHome@/YouTube Music Desktop App/noctalia.css",
+    "zoom": 100,
+    "trayIconStyle": 0
+  },
+  "general": {
+    "disableHardwareAcceleration": false,
+    "hideToTrayOnClose": false,
+    "showNotificationOnSongChange": false,
+    "startOnBoot": false,
+    "startMinimized": false
+  },
+  "playback": {
+    "continueWhereYouLeftOff": true,
+    "continueWhereYouLeftOffPaused": true,
+    "enableSpeakerFill": false,
+    "progressInTaskbar": false,
+    "ratioVolume": false
+  },
+  "shortcuts": {
+    "playPause": "",
+    "next": "",
+    "previous": "",
+    "thumbsUp": "",
+    "thumbsDown": "",
+    "volumeUp": "",
+    "volumeDown": "",
+    "volumeMute": "",
+    "toggleShuffle": "",
+    "toggleRepeat": ""
+  },
+  "integrations": {
+    "companionServerEnabled": false,
+    "discordPresenceEnabled": false,
+    "lastFMEnabled": false,
+    "enhancedMediaServiceEnabled": true
+  }
+}

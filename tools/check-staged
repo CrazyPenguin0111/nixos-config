@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Check the index, including the files as they will appear after partial staging.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+# This editor theme ships with its own fixed theme UUID.
+if git grep --cached -IlE '([[:alnum:]_.+-]+@[[:alnum:]_.-]+\.[[:alpha:]]{2,}|[a-fA-F0-9]{8}-([a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}|ipps?://[^/]+[.]local|https?://[^/ ]+:[^/ ]+@)' -- . ':(exclude)dotfiles/personal/config/yazi/flavors/noctalia.yazi/tmtheme.xml'; then
+  echo 'Possible email, device identifier or embedded credential. Review the listed files.' >&2
+  exit 1
+fi
+if git ls-files | grep -E '(^|/)(layout[.]json|printer[.]json|[.]env($|[.])|[.]private/|id_(ed25519|rsa)$)|[.](pem|key|p12|age|iso|chk|rwf)$'; then
+  echo 'A private or machine-specific file is staged.' >&2
+  exit 1
+fi
+if git grep --cached -IlE '^[[:space:]]*\[\[?calendar[.]account|^\s*"cloud"\s*:' -- 'dotfiles/desktop/.local/state/noctalia/settings.toml' 'dotfiles/personal/config/vesktop/settings/settings.json'; then
+  echo 'Remove personal account data before committing.' >&2
+  exit 1
+fi
+gitleaks git --staged --redact --no-banner .

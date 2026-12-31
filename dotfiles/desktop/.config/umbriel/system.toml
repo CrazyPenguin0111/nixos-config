@@ -1,0 +1,16 @@
+# Session startup from niri/system.kdl. Autostart runs once per session.
+[general]
+# Expose physical display resolutions to X11 games on scaled outputs.
+xwayland_native_resolution = true
+autostart = [
+    "dbus-update-activation-environment --all",
+    # The graphical session starts noctalia.service.
+    # Samsung G9: NVIDIA connector index 1, shown as DP-1 in Umbriel.
+    "/run/current-system/sw/bin/nvibrant 0 256",
+]
+show_cheatsheet = false
+# Allow application activation to focus windows, as requested by the Niri setup.
+focus_on_activate = true
+
+# Mod defaults to Super in a native session and Alt when nested, like Niri.
+# Super bindings in keybinds.toml remain explicitly Super in both cases.
